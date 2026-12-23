@@ -1,10 +1,10 @@
+[**简体中文**](https://github.com/chengshu228/Earthquake_LSTM/blob/main/README.md)　|　[English](https://github.com/chengshu228/Earthquake_LSTM/blob/main/README.en.md)
+
 # 地震目录的时序建模与历史回溯检验
 
 从一条条地震记录中提取时空特征，用 LSTM 对比不同区域划分和时间窗口下的模型表现。**建议从南加州的完整处理流程开始**，再对照日本和川滇地区的脚本。
 
-[南加州实验](California_V2/) · [目录格式](readme_catalog.md) · [论文与回溯结果](https://chengshu228.github.io/papers/california/) · [English guide](#english-guide) · [Study and results](https://chengshu228.github.io/en/papers/california/)
-
-*Earthquake catalogue processing and retrospective evaluation of sequence models. These research experiments are intended for historical analysis only.*
+[南加州实验](California_V2/) · [目录格式](readme_catalog.md) · [论文与回溯结果](https://chengshu228.github.io/papers/california/)
 
 ## 读懂南加州实验
 
@@ -26,13 +26,3 @@
 Wang, Y., Zhang, H., Shi, Y., & **Cheng, S.** (2025). Medium-term prediction of earthquakes in Southern California using LSTM neural network. Journal of University of Chinese Academy of Sciences, 42(2), 199–208. [DOI 10.7523/j.ucas.2023.068](https://doi.org/10.7523/j.ucas.2023.068) · [中文研究介绍](https://chengshu228.github.io/papers/california/)
 
 相关研究 · [川滇地区](https://chengshu228.github.io/papers/sichuan/) · [汶川地震](https://chengshu228.github.io/papers/wenchuan/)
-
-## English guide
-
-Start in [California_V2](California_V2/). Before training, obtain the historical SCEDC catalogue described in the [data notes](California_V2/README.md) and update paths and dates in [config.py](California_V2/config.py). The full event catalogue is external.
-
-1. Merge and filter the events. Compare the [one-region](California_V2/generate_seismic_factor1.py) and [six-region](California_V2/generate_seismic_factor6.py) feature generators.
-2. Record the region, magnitude cut-off, time window and feature subset. The scripts compute 17 candidate factors. The paper used 11.
-3. Inspect the [chronological split](California_V2/lstm-split.py) before comparing it with the [weighted variant](California_V2/lstm-split-weight.py). Check that training events precede the evaluation period.
-
-The paper reports an R score of 0.62 for model 2 on magnitude 6+ events in the historical evaluation ending in September 2021. This retrospective result does not establish operational forecasting performance.
